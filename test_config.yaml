@@ -1,0 +1,48 @@
+# Test configuration for alerting system
+settings:
+  check_interval: 10  # Check every 10 seconds for testing
+  alert_cooldown: 30  # 30 seconds between repeated alerts
+
+# Enable all metrics for testing
+metrics:
+  cpu_percent:
+    enabled: true
+  memory_percent:
+    enabled: true
+  disk_usage:
+    enabled: true
+    path: "C:\\"
+
+# Test alert rules
+alerts:
+  # This alert should trigger immediately for testing
+  - name: "Test CPU Alert"
+    metric: "cpu_percent.percent"
+    condition: ">"
+    threshold: 0  # Will trigger on any CPU usage
+    duration: 0   # No duration requirement
+    notify:
+      - type: "console"
+      - type: "email"
+        to: "your-email@example.com"
+        subject: "Test CPU Alert"
+
+  # Memory alert for testing
+  - name: "Test Memory Alert"
+    metric: "memory_percent.percent"
+    condition: ">"
+    threshold: 1  # Will trigger on any memory usage
+    duration: 0
+    notify:
+      - type: "console"
+
+# Email notification settings (update with your email)
+notifications:
+  email:
+    enabled: true
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    smtp_user: "your-email@example.com"
+    smtp_password: "your-password"
+    from_email: "alerts@yourdomain.com"
+    tls: true

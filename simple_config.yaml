@@ -1,0 +1,28 @@
+# Simple Test Configuration
+settings:
+  check_interval: 5  # Check every 5 seconds
+  alert_cooldown: 10  # 10 seconds between alerts
+
+# Enable CPU monitoring only for testing
+metrics:
+  cpu_percent:
+    enabled: true
+  memory_percent:
+    enabled: true
+  disk_usage:
+    enabled: false
+
+# Simple test alert
+alerts:
+  - name: "CPU Test Alert"
+    metric: "cpu_percent.percent"
+    condition: ">"
+    threshold: 0  # Will trigger on any CPU usage
+    duration: 0
+    notify:
+      - type: "console"
+
+# Console only - no email setup needed
+notifications:
+  email:
+    enabled: false

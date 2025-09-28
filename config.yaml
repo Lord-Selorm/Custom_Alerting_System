@@ -1,0 +1,51 @@
+# Alerting System Configuration
+
+# Global settings
+settings:
+  check_interval: 60  # seconds between metric checks
+  alert_cooldown: 300  # seconds between repeated alerts for the same condition
+
+# Metrics to collect
+metrics:
+  cpu_percent:
+    enabled: true
+  memory_percent:
+    enabled: true
+  disk_usage:
+    enabled: true
+    path: "C:\\"  # Default disk to monitor
+
+# Alert rules
+alerts:
+  - name: "High CPU Usage"
+    metric: "cpu_percent"
+    condition: ">"
+    threshold: 80
+    duration: 300  # seconds (5 minutes)
+    notify:
+      - type: "console"
+      - type: "email"
+        to: "admin@example.com"
+        subject: "High CPU Alert"
+  
+  - name: "Low Disk Space"
+    metric: "disk_usage"
+    condition: "<"
+    threshold: 10  # 10% free space remaining
+    duration: 60  # 1 minute
+    notify:
+      - type: "console"
+      - type: "email"
+        to: "admin@example.com"
+        subject: "Low Disk Space Alert"
+
+# Notification settings
+notifications:
+  email:
+    enabled: true
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    smtp_user: "your-email@example.com"
+    smtp_password: "your-password"  # Use environment variable in production
+    from_email: "alerts@yourdomain.com"
+    tls: true
